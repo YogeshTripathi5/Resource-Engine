@@ -9,10 +9,10 @@ from pathlib import Path
 import openai
 from transformers import pipeline
 
-from vector_store.opensearch_store import OpenSearchVectorStore, Document, SearchResult
-from data_processors.document_processor import DocumentProcessorFactory, ProcessedDocument
-from scrapers.web_scraper import WebScraper, ScrapedContent
-from utils.config import Config
+from src.vector_store.opensearch_store import OpenSearchVectorStore, Document, SearchResult
+from src.data_processors.document_processor import DocumentProcessorFactory, ProcessedDocument
+from src.scrapers.web_scraper import WebScraper, ScrapedContent
+from src.utils.config import Config
 
 logger = logging.getLogger(__name__)
 

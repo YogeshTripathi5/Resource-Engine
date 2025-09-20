@@ -13,7 +13,7 @@ from opensearchpy import OpenSearch, RequestsHttpConnection
 from requests_aws4auth import AWS4Auth
 from sentence_transformers import SentenceTransformer
 
-from utils.config import Config
+from src.utils.config import Config
 
 logger = logging.getLogger(__name__)
 

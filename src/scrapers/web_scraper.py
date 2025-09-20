@@ -19,7 +19,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, WebDriverException
 
-from utils.config import Config
+from src.utils.config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -397,7 +397,7 @@ class WebScraperFactory:
 
 # Example usage
 if __name__ == "__main__":
-    from utils.config import load_config
+    from src.utils.config import load_config
     
     config = load_config()
     scraper = WebScraper(config)

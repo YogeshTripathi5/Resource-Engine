@@ -1,0 +1,67 @@
+aws:
+  region: us-east-1
+  profile: default
+
+opensearch:
+  endpoint: "http://localhost"
+  port: 9200
+  use_ssl: false
+  verify_certs: false
+  ssl_assert_hostname: false
+  ssl_show_warn: false
+  timeout: 30
+  max_retries: 3
+  retry_on_timeout: true
+
+vector_store:
+  index_name: "rag_documents"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dimension: 384
+  similarity_metric: "cosine"
+  max_chunk_size: 1000
+  chunk_overlap: 200
+
+document_processing:
+  supported_formats:
+    - pdf
+    - docx
+    - pptx
+    - xlsx
+    - txt
+    - html
+  
+  pdf:
+    extract_images: false
+    extract_tables: true
+  
+  docx:
+    extract_headers: true
+    extract_tables: true
+    extract_images: false
+
+web_scraping:
+  max_depth: 3
+  delay_between_requests: 1.0
+  timeout: 30
+  user_agent: "RAG-Agent-Scraper/1.0"
+  respect_robots_txt: true
+  max_pages_per_domain: 100
+
+rag_agent:
+  retrieval:
+    top_k: 5
+    similarity_threshold: 0.7
+    max_tokens_per_chunk: 1000
+  
+  generation:
+    model: "gpt-3.5-turbo"
+    max_tokens: 1000
+    temperature: 0.7
+    system_prompt: |
+      You are a helpful AI assistant that answers questions based on the provided context.
+      Use only the information from the context to answer questions.
+      If the information is not available in the context, say so clearly.
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
