@@ -14,7 +14,7 @@ from docx import Document as DocxDocument
 from pptx import Presentation
 from openpyxl import load_workbook
 
-from ..utils.config import Config
+from utils.config import Config
 
 logger = logging.getLogger(__name__)
 
